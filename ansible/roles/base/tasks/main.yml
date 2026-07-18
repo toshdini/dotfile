@@ -1,6 +1,8 @@
 ---
 # Mirror the exact package set captured from fw13.
-# Lists live in files/ and are snapshots of `pacman -Qqen` / `pacman -Qqem`.
+# Repo list is a snapshot of `pacman -Qqen`. AUR packages (`pacman -Qqem`) are
+# installed by the interactive provisioning script, because paru needs a
+# terminal for sudo that Ansible cannot provide.
 
 - name: Install explicit repo (pacman) packages
   become: true
@@ -8,11 +10,3 @@
     name: "{{ lookup('file', 'pkglist-repo.txt').splitlines() | reject('equalto', '') | list }}"
     state: present
     update_cache: true
-
-- name: Install AUR packages via paru
-  become: false
-  ansible.builtin.command:
-    cmd: paru -S --needed --noconfirm {{ item }}
-  loop: "{{ lookup('file', 'pkglist-aur.txt').splitlines() | reject('equalto', '') | list }}"
-  register: aur_install
-  changed_when: "'there is nothing to do' not in (aur_install.stdout | default(''))"

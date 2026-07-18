@@ -20,6 +20,15 @@ if ! command -v ansible-playbook >/dev/null 2>&1; then
     sudo pacman -S --needed --noconfirm ansible
 fi
 
-# Run the playbook (packages + correct greeter for this machine).
+# Run the playbook (repo packages + correct greeter for this machine).
 cd "${ANSIBLE_DIR}"
 ansible-playbook playbook.yml -e "machine=${MACHINE}" --ask-become-pass
+
+# Install AUR packages here (not in Ansible): paru needs a terminal for sudo,
+# which this interactive script has but Ansible does not. paru is already
+# installed by the repo package list above.
+aur_pkgs="$(cat roles/base/files/pkglist-aur.txt)"
+if [ -n "${aur_pkgs}" ]; then
+    echo ">> installing AUR packages: ${aur_pkgs}"
+    paru -S --needed --noconfirm ${aur_pkgs}
+fi
