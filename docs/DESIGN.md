@@ -26,11 +26,11 @@ Managing dotfiles + system provisioning across two CachyOS laptops using
 | Base OS | CachyOS (Arch-based) | CachyOS (Arch-based) |
 | Compositor | Niri | Niri |
 | Desktop shell | Noctalia | Noctalia |
-| Login / greeter | **Noctalia greeter** (greetd) | **SDDM** (default) |
+| Login / greeter | **Noctalia greeter** (greetd) | **Noctalia greeter** (greetd) |
 | chezmoi machine id | `fw13` | `xps15` |
 
-**Everything is shared except the login manager.** That is the single axis of
-divergence the templating strategy has to handle.
+**Both machines run the same greetd + Noctalia greeter; SDDM is masked.** The
+setup is uniform — hostname detection remains for any future per-machine bits.
 
 ### Hostnames (resolved)
 Each machine now has a **unique hostname**, so `.chezmoi.hostname` is the
@@ -41,8 +41,8 @@ machine identity — no prompt needed:
 | Framework 13 | `fw13` (✅ set) |
 | Dell XPS 15 | `xps15` (to set: `sudo hostnamectl set-hostname xps15`) |
 
-The `.machine` / `.greeter` data variables are derived directly from
-`.chezmoi.hostname` in `.chezmoi.toml.tmpl`.
+The `.machine` data variable is derived directly from `.chezmoi.hostname` in
+`.chezmoi.toml.tmpl`.
 
 ---
 
@@ -119,8 +119,7 @@ dotfiles/                      # git repo root (pushed to GitHub)
 │       │   │   ├── pkglist-repo.txt   # `pacman -Qqen` snapshot (207 pkgs)
 │       │   │   └── pkglist-aur.txt    # `pacman -Qqem` snapshot (3 pkgs)
 │       │   └── tasks/main.yml
-│       ├── greeter-noctalia/  # fw13: enable greetd, disable sddm
-│       └── greeter-sddm/      # xps15: enable sddm, disable greetd
+│       └── greeter-noctalia/  # greetd + Noctalia greeter; masks sddm (all machines)
 │
 └── docs/
     └── DESIGN.md              # this file
@@ -132,28 +131,23 @@ dotfiles/                      # git repo root (pushed to GitHub)
 
 ### 6.1 chezmoi config template — `.chezmoi.toml.tmpl`
 Runs at `chezmoi init`, derives the machine identity from the hostname, and
-exposes `.machine` + `.greeter` to every template. No prompt required.
+exposes `.machine` to every template. No prompt required.
 
 ```toml
 {{- $machine := .chezmoi.hostname -}}
-{{- $greeter := "sddm" -}}
-{{- if eq $machine "fw13" }}{{ $greeter = "noctalia" }}{{ end -}}
 [data]
     machine = {{ $machine | quote }}
-    greeter = {{ $greeter | quote }}
+    greeter = "noctalia"
 ```
 
-### 6.2 Ansible picks the greeter role
+### 6.2 Ansible greeter role
+Both machines run the same greeter role, which writes `/etc/greetd/config.toml`,
+runs the noctalia-greeter system setup, masks SDDM, and enables greetd:
 ```yaml
 # playbook.yml (excerpt)
 roles:
   - base
-  - niri
-  - noctalia
-  - role: greeter-noctalia
-    when: machine == "fw13"
-  - role: greeter-sddm
-    when: machine == "xps15"
+  - greeter-noctalia
 ```
 `machine` is passed from chezmoi into the playbook via `--extra-vars`.
 

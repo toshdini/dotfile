@@ -8,7 +8,4 @@
     machine: "{{ ansible_hostname }}"
   roles:
     - base
-    - role: greeter-noctalia
-      when: machine == "fw13"
-    - role: greeter-sddm
-      when: machine == "xps15"
+    - greeter-noctalia

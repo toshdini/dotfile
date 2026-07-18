@@ -1,15 +1,42 @@
 ---
-# Framework 13: greetd + noctalia-greeter, SDDM disabled.
-- name: Ensure sddm is disabled
-  become: true
-  ansible.builtin.service:
-    name: sddm
-    enabled: false
-    state: stopped
-  failed_when: false
+# Noctalia greeter (greetd) on all machines. SDDM is masked so it never starts.
+# noctalia-greeter (AUR) is installed by the provisioning script before this runs.
 
-- name: Enable greetd (Noctalia greeter)
+- name: Write greetd config to launch the Noctalia greeter
   become: true
-  ansible.builtin.service:
+  ansible.builtin.copy:
+    dest: /etc/greetd/config.toml
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      [terminal]
+      vt = 1
+
+      [default_session]
+      command = "/usr/bin/noctalia-greeter-session"
+      user = "greeter"
+
+- name: Run noctalia-greeter system setup (PAM, paths, appearance)
+  become: true
+  ansible.builtin.command: /usr/share/noctalia-greeter/setup_greeter_system.sh
+  changed_when: false
+
+- name: Disable and stop SDDM
+  become: true
+  ansible.builtin.systemd_service:
+    name: sddm
+    state: stopped
+    enabled: false
+
+- name: Mask SDDM so it can never start
+  become: true
+  ansible.builtin.systemd_service:
+    name: sddm
+    masked: true
+
+- name: Enable greetd
+  become: true
+  ansible.builtin.systemd_service:
     name: greetd
     enabled: true

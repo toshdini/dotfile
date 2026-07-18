@@ -9,16 +9,16 @@ Syncs configs across two laptops with a one-command bootstrap.
 | Machine | Hostname | Login manager |
 |---|---|---|
 | Framework 13 | `fw13` | Noctalia greeter (greetd) |
-| Dell XPS 15 9500 | `xps15` | SDDM |
+| Dell XPS 15 9500 | `xps15` | Noctalia greeter (greetd) |
 
-Everything is shared except the login manager, selected automatically by hostname.
+Both machines use greetd + the Noctalia greeter; SDDM is masked.
 
 ## What lives where
 
 - **chezmoi** (`home/`) — user dotfiles in `~`: Niri, Noctalia, kitty, yazi,
   fish, nvim (LazyVim), starship, plus settings-only for vesktop & Code - OSS.
-- **Ansible** (`ansible/`) — packages (pacman + AUR via `paru`) and the greeter
-  service per machine.
+- **Ansible** (`ansible/`) — packages (pacman + AUR via `paru`) and the greetd +
+  Noctalia greeter setup.
 
 AUR helper: **paru**.
 
