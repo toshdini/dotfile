@@ -31,6 +31,31 @@ sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply toshdini
 This installs chezmoi, applies dotfiles, then runs the Ansible playbook to
 install packages and enable the correct greeter.
 
+## Per-machine setup
+
+The machine identity (and therefore the login manager) is derived from the
+**hostname**, so set it first on a fresh install:
+
+```sh
+# Framework 13
+sudo hostnamectl set-hostname fw13
+
+# Dell XPS 15 9500
+sudo hostnamectl set-hostname xps15
+```
+
+Then bootstrap:
+
+```sh
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply toshdini
+chezmoi apply -v      # runs the Ansible playbook (asks for sudo password)
+```
+
+> The bootstrap clones the repo to `~/.local/share/chezmoi`. If you keep the
+> working copy elsewhere (e.g. `~/Projects/dotfiles`), point chezmoi at it with
+> `sourceDir` in `~/.config/chezmoi/chezmoi.toml` — this is machine-local and
+> not committed.
+
 ## Daily use
 
 ```sh
