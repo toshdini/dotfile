@@ -12,17 +12,9 @@ ANSIBLE_DIR="{{ $ansible }}"
 
 echo ">> Provisioning machine: ${MACHINE}"
 
-# Ensure the AUR helper (paru) is available.
-if ! command -v paru >/dev/null 2>&1; then
-    echo ">> paru not found, bootstrapping it"
-    sudo pacman -S --needed --noconfirm base-devel git
-    tmp="$(mktemp -d)"
-    git clone https://aur.archlinux.org/paru-bin.git "${tmp}/paru-bin"
-    (cd "${tmp}/paru-bin" && makepkg -si --noconfirm)
-    rm -rf "${tmp}"
-fi
-
-# Ensure Ansible is available.
+# Ensure Ansible is available (needed before the playbook can run).
+# paru (AUR helper) is a CachyOS repo package installed by the playbook's repo
+# list before the AUR task runs, so it needs no separate bootstrap here.
 if ! command -v ansible-playbook >/dev/null 2>&1; then
     echo ">> installing ansible"
     sudo pacman -S --needed --noconfirm ansible
