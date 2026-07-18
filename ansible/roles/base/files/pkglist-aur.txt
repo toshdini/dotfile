@@ -1,0 +1,3 @@
+noctalia-git
+noctalia-greeter
+swift-bin

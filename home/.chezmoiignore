@@ -1,0 +1,24 @@
+# Runtime state / secrets we deliberately never sync.
+# (Belt-and-suspenders: these paths are also not added to the source.)
+
+*.bak
+
+# Vesktop (Discord) — session tokens & crash/runtime state
+.config/vesktop/sessionData
+.config/vesktop/Crashpad
+.config/vesktop/state.json
+.config/vesktop/SingletonCookie
+.config/vesktop/SingletonLock
+.config/vesktop/SingletonSocket
+
+# VS Code (Code - OSS) — machine-local storage, history, caches
+.config/Code - OSS/User/globalStorage
+.config/Code - OSS/User/workspaceStorage
+.config/Code - OSS/User/History
+
+# fish universal variables (machine/session state)
+.config/fish/fish_variables
+
+# Zen browser profile is NOT managed here (cookies/sessions/history).
+# Use Zen/Mozilla account sync instead.
+.config/zen

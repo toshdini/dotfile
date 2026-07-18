@@ -1,0 +1,94 @@
+/**
+ * @name Noctalia Material
+ * @version 3.0.6
+ * @description A fork of 'Material Discord' for Noctalia Shell
+ * @author CapnKitten
+ *
+ * @website http://github.com/CapnKitten
+ * @source https://github.com/CapnKitten/BetterDiscord/blob/master/Themes/Material-Discord/css/source.css
+ * @donate https://paypal.me/capnkitten
+ * @invite jzJkA6Z
+ */
+
+@import url("https://capnkitten.github.io/BetterDiscord/Themes/Material-Discord/css/source.css");
+
+/* Material You addon */
+@import url("https://capnkitten.github.io/BetterDiscord/Themes/Material-Discord/css/addons/material-you/source.css");
+
+
+
+
+/* MATERIAL YOU DARK THEME SETTINGS */
+.theme-dark {
+    --saturation-modifier: 0.31;
+    --lightness-modifier: 0.225;
+    --text-lightness-modifier: 1.0;
+}
+
+/* MATERIAL YOU LIGHT THEME SETTINGS */
+.theme-light {
+    --saturation-modifier: 0.74;
+    --lightness-modifier: 2.125;
+    --text-lightness-modifier: 1.0;
+}
+
+:root, .theme-dark, .theme-light {
+  /* See options at https://github.com/CapnKitten/Material-Discord */
+  /* Accent */
+  --accent-hue: 166;
+  --accent-saturation: 36%;
+  --accent-lightness: 71%;
+  --accent-text-color: #003730;
+
+  /* App */
+  --app-bg: #111413;
+  --main-color: #111413;
+  --main-alt: #111413;
+  --server-color: #111413;
+  --status-picker-color: #1d201f;
+  --sidebar-panel-color: #1d201f;
+  --chat-color: #111413;
+  --tooltip-color: #111413;
+  --tooltip-text-color: #e1e3e1;
+
+  /* Message */
+  --message-color: #1d201f;
+  --message-color-hover: hsl(
+    var(--accent-hue),
+    calc(var(--accent-saturation) * var(--saturation-modifier) * var(--saturation-factor)),
+    calc(var(--accent-lightness) * var(--lightness-modifier) * var(--ui-darkness-modifier) * 4)
+  ) !important;
+  --message-color-alt: #213430;
+  --attachment-color: #003730;
+  --main-textarea-color: #9cd1c5;
+  --main-textarea-button-color: #003730;
+  --main-textarea-color-alt: #b6cbc5;
+  --main-textarea-border: #1d201f;
+
+  /* Card */
+  --card-color-filled: #1d201f;
+  --card-color-hover: #34675e;
+  --card-color-active: #34675e;
+  --card-color-alt: #3a4d49;
+  --card-color-alt-hover: #b6cbc5;
+  --card-border-color: #1d201f;
+  --card-header-text-color: #e1e3e1;
+
+  /* Slider & Switch */
+  --switch-knob-color: #1d201f;
+  --switch-slider-color: #111413;
+
+  /* Input */
+  --input-text-color: #e1e3e1;
+
+  /* Misc */
+  --app-watermark-one: "Noctalia";
+  --app-watermark-two: "Discord";
+
+  /* Ensure channels-default is different from the active one - works in dark mode / light mode is another story... */
+  --text-tertiary: hsl(
+        var(--accent-hue),
+        calc(var(--accent-saturation) * var(--saturation-modifier) * 0.78 * var(--saturation-factor)),
+        calc(var(--accent-lightness) * var(--lightness-modifier) * var(--ui-darkness-modifier) * var(--text-lightness-modifier) * 3.0)
+    ) !important;
+}

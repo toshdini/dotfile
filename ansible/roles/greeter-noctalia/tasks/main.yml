@@ -1,0 +1,15 @@
+---
+# Framework 13: greetd + noctalia-greeter, SDDM disabled.
+- name: Ensure sddm is disabled
+  become: true
+  ansible.builtin.service:
+    name: sddm
+    enabled: false
+    state: stopped
+  failed_when: false
+
+- name: Enable greetd (Noctalia greeter)
+  become: true
+  ansible.builtin.service:
+    name: greetd
+    enabled: true

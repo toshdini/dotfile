@@ -1,0 +1,13 @@
+# Ansible
+ansible/*.retry
+ansible/.ansible/
+*.log
+
+# Editor / OS junk
+*.swp
+*~
+.DS_Store
+
+# Never commit chezmoi age identity or plaintext secrets
+key.txt
+*.age.key

@@ -1,0 +1,15 @@
+---
+# Dell XPS 15: SDDM (default), greetd disabled.
+- name: Ensure greetd is disabled
+  become: true
+  ansible.builtin.service:
+    name: greetd
+    enabled: false
+    state: stopped
+  failed_when: false
+
+- name: Enable sddm
+  become: true
+  ansible.builtin.service:
+    name: sddm
+    enabled: true

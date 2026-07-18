@@ -1,0 +1,14 @@
+---
+# Provisions a CachyOS machine to match the dotfiles baseline.
+# `machine` is passed in from chezmoi: -e "machine=fw13" (or xps15).
+# Falls back to the current hostname when run standalone.
+- name: Provision CachyOS desktop
+  hosts: local
+  vars:
+    machine: "{{ ansible_hostname }}"
+  roles:
+    - base
+    - role: greeter-noctalia
+      when: machine == "fw13"
+    - role: greeter-sddm
+      when: machine == "xps15"
