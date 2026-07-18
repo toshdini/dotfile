@@ -25,7 +25,7 @@ AUR helper: **paru**.
 ## Bootstrap a new machine
 
 ```sh
-sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/toshdini/dotfile.git
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply toshdini
 ```
 
 This installs chezmoi, applies dotfiles, then runs the Ansible playbook to

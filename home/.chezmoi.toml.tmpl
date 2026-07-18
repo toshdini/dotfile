@@ -1,0 +1,7 @@
+{{- /* Derive machine identity + greeter from the hostname. No prompt. */ -}}
+{{- $machine := .chezmoi.hostname -}}
+{{- $greeter := "sddm" -}}
+{{- if eq $machine "fw13" }}{{ $greeter = "noctalia" }}{{ end -}}
+[data]
+    machine = {{ $machine | quote }}
+    greeter = {{ $greeter | quote }}

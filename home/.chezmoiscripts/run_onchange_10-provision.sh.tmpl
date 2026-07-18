@@ -1,0 +1,33 @@
+#!/bin/sh
+# Provision this CachyOS machine with Ansible after chezmoi applies dotfiles.
+# Runs only when this rendered script changes — including the trigger hash below,
+# which tracks the package lists and playbook so edits to them re-provision.
+#
+{{- $ansible := joinPath .chezmoi.sourceDir ".." "ansible" }}
+# provision-trigger: {{ output "sha256sum" (joinPath $ansible "roles" "base" "files" "pkglist-repo.txt") (joinPath $ansible "roles" "base" "files" "pkglist-aur.txt") (joinPath $ansible "playbook.yml") | sha256sum }}
+set -eu
+
+MACHINE="{{ .machine }}"
+ANSIBLE_DIR="{{ $ansible }}"
+
+echo ">> Provisioning machine: ${MACHINE}"
+
+# Ensure the AUR helper (paru) is available.
+if ! command -v paru >/dev/null 2>&1; then
+    echo ">> paru not found, bootstrapping it"
+    sudo pacman -S --needed --noconfirm base-devel git
+    tmp="$(mktemp -d)"
+    git clone https://aur.archlinux.org/paru-bin.git "${tmp}/paru-bin"
+    (cd "${tmp}/paru-bin" && makepkg -si --noconfirm)
+    rm -rf "${tmp}"
+fi
+
+# Ensure Ansible is available.
+if ! command -v ansible-playbook >/dev/null 2>&1; then
+    echo ">> installing ansible"
+    sudo pacman -S --needed --noconfirm ansible
+fi
+
+# Run the playbook (packages + correct greeter for this machine).
+cd "${ANSIBLE_DIR}"
+ansible-playbook playbook.yml -e "machine=${MACHINE}" --ask-become-pass
